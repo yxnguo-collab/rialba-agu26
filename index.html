@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rialba Towers · AGU 2026</title>
+<meta name="description" content="Links from the AGU 2026 poster NH21F-2772 on the Rialba Towers: train simulation video, SPEED code, TWINFALL project.">
+<style>
+  :root {
+    --bg: #f5f6f5; --card: #ffffff; --ink: #1f2421; --muted: #5d6661; --line: #dfe3e0;
+    --accent: #00845f; --accent-soft: #e5f6f2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141816; --card: #1d2320; --ink: #eef2ef; --muted: #a3ada7; --line: #2e3632;
+      --accent: #3cc79d; --accent-soft: #1a3029;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141816; --card: #1d2320; --ink: #eef2ef; --muted: #a3ada7; --line: #2e3632;
+    --accent: #3cc79d; --accent-soft: #1a3029;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 40px; }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--accent);
+         background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 14px 0 6px; }
+  p.lead { margin: 0 0 24px; color: var(--muted); }
+  a.card {
+    display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px; margin-bottom: 12px; min-height: 76px;
+  }
+  a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
+  .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft);
+          display: grid; place-items: center; color: var(--accent); }
+  .icon svg { width: 22px; height: 22px; }
+  .txt { flex: 1; min-width: 0; }
+  .txt b { display: block; font-size: 17px; }
+  .txt span { display: block; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+  .go { flex: none; color: var(--muted); font-size: 20px; }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">AGU 2026 · NH21F-2772</span>
+  <h1>Train-induced vibrations at the Rialba Towers</h1>
+  <p class="lead">More from the poster: the simulation, the code and the project.</p>
+
+  <a class="card" href="https://youtu.be/oGT88-8N7L4">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="txt"><b>Train simulation video</b><span>Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <a class="card" href="https://speed.mox.polimi.it/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2.5-6 5.5-6 9 0s6.5 6 9 0"/></svg></span>
+    <span class="txt"><b>SPEED</b><span>Spectral elements in elastodynamics, Politecnico di Milano</span></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <a class="card" href="https://www.twinfall.polimi.it/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20l6-12 4 6 3-4 5 10z"/></svg></span>
+    <span class="txt"><b>TWINFALL project</b><span>Digital twin of the Rialba Towers rockfall area</span></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <footer>Politecnico di Milano · TWINFALL</footer>
+</main>
+</body>
+</html>

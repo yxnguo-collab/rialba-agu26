@@ -36,9 +36,12 @@
     padding: 16px; margin-bottom: 12px; min-height: 76px;
   }
   a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
-  .icon { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft);
-          display: grid; place-items: center; color: var(--accent); }
-  .icon svg { width: 22px; height: 22px; }
+  .icon { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
+          overflow: hidden; }
+  .icon.play { background: var(--accent); color: #fff; }
+  .icon.play svg { width: 26px; height: 26px; margin-left: 3px; }
+  .icon.logo { background: #fff; border: 1px solid var(--line); }
+  .icon.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .txt { flex: 1; min-width: 0; }
   .txt b { display: block; font-size: 17px; }
   .txt span { display: block; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
@@ -53,19 +56,19 @@
   <p class="lead">More from the poster: the simulation, the code and the project.</p>
 
   <a class="card" href="https://youtu.be/oGT88-8N7L4">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+    <span class="icon play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></span>
     <span class="txt"><b>Train simulation video</b><span>Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
 
   <a class="card" href="https://speed.mox.polimi.it/">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2.5-6 5.5-6 9 0s6.5 6 9 0"/></svg></span>
+    <span class="icon logo"><img src="speed.gif" alt="SPEED logo" width="56" height="56"></span>
     <span class="txt"><b>SPEED</b><span>Spectral-element code for seismic wave propagation</span></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
 
   <a class="card" href="https://www.twinfall.polimi.it/">
-    <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20l6-12 4 6 3-4 5 10z"/></svg></span>
+    <span class="icon logo"><img src="twinfall.png" alt="TWINFALL logo" width="56" height="56"></span>
     <span class="txt"><b>TWINFALL project</b><span>Digital twins for rockfall and flow on alpine slopes</span></span>
     <span class="go" aria-hidden="true">›</span>
   </a>

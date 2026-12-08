@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TWINFALL at AGU 2026</title>
 <meta name="description" content="TWINFALL at AGU 2026: poster NH21F-2772 and oral NH24B-08, with the train simulation video, SPEED and the TWINFALL project.">
-<meta name="theme-color" content="#3a8bd4">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="TWINFALL at AGU 2026">
 <meta property="og:description" content="Poster NH21F-2772 and oral NH24B-08 · Landslides in Rock · Tuesday 8 December">
 <meta property="og:image" content="https://yxnguo-collab.github.io/rialba-agu26/hero.jpg">
@@ -15,19 +15,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f3f5f4; --card: #ffffff; --ink: #1f2421; --head: #515151; --muted: #66706b; --line: #e1e6e3;
-    --accent: #00a383; --accent-ink: #007a62; --accent-soft: #e5f6f2; --sky: #3a8bd4;
-    --shadow: 0 1px 2px rgba(20, 40, 30, .05), 0 6px 20px rgba(20, 40, 30, .06);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121614; --card: #1b201e; --ink: #eef2ef; --head: #c9cfcc; --muted: #a1aba6; --line: #2b3330;
-      --accent: #3cc79d; --accent-ink: #5fd8b1; --accent-soft: #17302a; --shadow: none;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #121614; --card: #1b201e; --ink: #eef2ef; --head: #c9cfcc; --muted: #a1aba6; --line: #2b3330;
-    --accent: #3cc79d; --accent-ink: #5fd8b1; --accent-soft: #17302a; --shadow: none;
+    --bg: #ffffff; --card: #ffffff; --ink: #222222; --head: #515151; --muted: #6b6b6b; --line: #e3e3e3;
+    --accent: #515151; --accent-ink: #515151; --accent-soft: #eeeeee;
+    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
+    color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -46,10 +37,8 @@
              text-shadow: 0 1px 3px rgba(0,0,0,.35); }
   h1 { margin: 2px 0 6px; font-size: clamp(30px, 8.5vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em;
        text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  .where { font-size: 14px; font-weight: 600; opacity: .95; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
-  .agu { position: absolute; top: 18px; left: 20px; z-index: 1; display: block; }
-  .agu img { display: block; width: clamp(110px, 30vw, 150px); height: auto;
-             filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)) drop-shadow(0 2px 10px rgba(10,40,90,.35)); }
+  .agu { display: block; padding: 18px 20px 16px; }
+  .agu img { display: block; width: clamp(200px, 62vw, 280px); height: auto; }
 
   main { padding: 0 16px 40px; }
   section { margin-top: 30px; }
@@ -88,7 +77,7 @@
   .lk:hover, .lk:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
   .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; }
   .ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .ic.play { background: linear-gradient(135deg, #00b591, #00876b); color: #fff; }
+  .ic.play { background: linear-gradient(135deg, #6a6a6a, #3e3e3e); color: #fff; }
   .ic.play svg { width: 24px; height: 24px; margin-left: 3px; }
   .ic.logo { background: #fff; border: 1px solid var(--line); }
   .ic.mail { background: var(--accent-soft); color: var(--accent-ink); }
@@ -115,7 +104,7 @@
   footer b { font-weight: 800; font-style: italic; color: var(--head); }
 
   @media (min-width: 600px) {
-    .wrap { padding-top: 24px; }
+    .agu { padding: 22px 16px 16px; }
     .hero { border-radius: 22px; margin: 0 16px; aspect-ratio: 16 / 9; }
     .hero .in { padding: 0 26px 26px; }
   }
@@ -124,13 +113,12 @@
 </head>
 <body>
 <div class="wrap">
+  <a class="agu" href="https://fallmeeting.agu.org/"><img src="agu26.png" alt="AGU Annual Meeting, 7–11 December 2026, San Francisco, CA" width="640" height="192"></a>
   <header class="hero">
     <img src="hero.jpg" alt="Voxel model of the Rialba towers under a blue sky" width="1600" height="1000">
-    <a class="agu" href="https://fallmeeting.agu.org/"><img src="agu26_white.png" alt="AGU Annual Meeting" width="480" height="186"></a>
     <div class="in">
       <div class="hashtag">#TWINFALL</div>
       <h1>TWINFALL<br>at AGU 2026</h1>
-      <div class="where">San Francisco · 7–11 December 2026</div>
     </div>
   </header>
 

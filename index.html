@@ -9,199 +9,176 @@
 <meta property="og:title" content="TWINFALL at AGU 2026">
 <meta property="og:description" content="Poster NH21F-2772 and oral NH24B-08 · Landslides in Rock · Tuesday 8 December">
 <meta property="og:image" content="https://yxnguo-collab.github.io/rialba-agu26/hero.jpg">
-<link rel="icon" href="twinfall.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+<link rel="icon" href="twinfall.png?v=4">
 <style>
   :root {
-    --bg: #ffffff; --card: #ffffff; --ink: #222222; --head: #515151; --muted: #6b6b6b; --line: #e3e3e3;
-    --accent: #515151; --accent-ink: #515151; --accent-soft: #eeeeee;
-    --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 18px rgba(0,0,0,.05);
+    --bg: #ffffff; --tile: #f5f5f7; --ink: #1d1d1f; --sub: #6e6e73; --hair: #d2d2d7;
+    --accent: #515151; --pill: #e8e8ed;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink);
-         font: 16px/1.5 "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-  a { color: inherit; }
-  .wrap { max-width: 560px; margin: 0 auto; }
+         font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; letter-spacing: -.012em; }
+  a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px 48px; }
 
-  /* hero */
-  .top { padding: 22px 20px 16px; }
+  /* title + hero */
+  h1 { margin: 0; padding: 36px 4px 18px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+       font-size: clamp(34px, 9.6vw, 48px); line-height: 1.06; font-weight: 700; font-style: italic; letter-spacing: -.028em; color: var(--ink); }
   .nw { white-space: nowrap; }
-  .hashtag { font-weight: 800; font-style: italic; font-size: 15px; letter-spacing: .02em; color: var(--muted); }
-  h1 { margin: 2px 0 0; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em;
-       color: var(--head); }
-  .hero { position: relative; aspect-ratio: 16 / 10; min-height: 230px; overflow: hidden; }
+  .hero { position: relative; aspect-ratio: 16 / 10; min-height: 220px; overflow: hidden; border-radius: 22px; background: #3a8bd4; }
   .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 55%; }
   .hero::after { content: ""; position: absolute; inset: 0;
-                 background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(8,20,14,.45) 80%, rgba(6,14,10,.72) 100%); }
-  .agu { position: absolute; left: 16px; bottom: 14px; z-index: 1; display: block; }
-  .agu img { display: block; width: clamp(170px, 52vw, 240px); height: auto;
-             filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
+                 background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(8,20,14,.42) 80%, rgba(6,14,10,.7) 100%); }
+  .agu { position: absolute; left: 18px; bottom: 16px; z-index: 1; display: block; }
+  .agu img { display: block; width: clamp(160px, 50vw, 240px); height: auto; filter: drop-shadow(0 1px 3px rgba(0,0,0,.45)); }
 
-  main { padding: 0 16px 40px; }
-  section { margin-top: 30px; }
-  h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; color: var(--head);
-       font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
+  /* sections */
+  section { margin-top: 44px; }
+  h2 { margin: 0 4px 6px; font-size: 26px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; }
+  .lede { margin: 0 4px 16px; color: var(--sub); font-size: 17px; }
 
-  /* programme: timeline */
-  .day { margin: -2px 0 14px; font-size: 15px; color: var(--muted); }
-  .day b { color: var(--ink); font-weight: 700; }
-  .tl { position: relative; margin: 0; padding: 0; list-style: none; }
-  .tl::before { content: ""; position: absolute; left: 64px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
-  .tl li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 24px; margin-bottom: 14px; }
-  .tl li:last-child { margin-bottom: 0; }
-  .tl .time { padding-top: 16px; text-align: right; font-weight: 800; font-size: 17px; line-height: 1.1;
-              font-variant-numeric: tabular-nums; color: var(--accent-ink); }
-  .tl .time small { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
-  .tl li::before { content: ""; position: absolute; left: 59px; top: 19px; width: 8px; height: 8px; border-radius: 50%;
-                   background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
-  .ev { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-        padding: 14px 16px 15px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
-  .ev:hover, .ev:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
-  .kind { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
-          letter-spacing: .08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent-ink); }
-  .ev .num { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .ev .ttl { display: block; margin: 8px 0 6px; font-weight: 700; font-size: 16px; line-height: 1.35; }
-  .ev .meta { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
-  .ev .meta b { color: var(--ink); font-weight: 600; }
+  /* programme tiles */
+  .ev { display: block; background: var(--tile); border-radius: 18px; padding: 18px 20px 20px; margin-bottom: 12px;
+        transition: transform .2s ease, background-color .2s ease; }
+  .ev:active { transform: scale(.985); }
+  @media (hover: hover) { .ev:hover { background: #ededf0; } }
+  .ev .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; background: var(--pill); color: var(--accent);
+          font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+  .num { margin-left: 8px; font-size: 13px; color: var(--sub); font-variant-numeric: tabular-nums; }
+  .time { font-size: 15px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ev .ttl { display: block; margin: 12px 0 6px; font-size: 20px; line-height: 1.25; font-weight: 600; letter-spacing: -.018em; }
+  .ev .meta { display: block; font-size: 15px; color: var(--sub); }
+  .ev .meta b { color: var(--ink); font-weight: 500; }
+  .more { display: inline-block; margin-top: 10px; font-size: 15px; color: var(--accent); font-weight: 500; }
 
-  /* links */
-  .links { display: grid; gap: 10px; }
-  section > .lk + .lk { margin-top: 10px; }
-  .lk { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--card);
-        border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow);
-        transition: border-color .15s, transform .15s; }
-  .lk:hover, .lk:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
-  .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; }
+  /* grouped list (iOS inset style) */
+  .group { background: var(--tile); border-radius: 18px; overflow: hidden; }
+  .cell { display: flex; align-items: center; gap: 14px; padding: 12px 16px; min-height: 68px; position: relative;
+          transition: background-color .15s ease; }
+  .cell:active { background: #e6e6ea; }
+  @media (hover: hover) { .cell:hover { background: #ededf0; } }
+  .cell + .cell::before { content: ""; position: absolute; top: 0; right: 0; left: 74px; height: .5px; background: var(--hair); }
+  .ic { flex: none; width: 44px; height: 44px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; background: #fff; }
   .ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .ic.play { background: linear-gradient(135deg, #6a6a6a, #3e3e3e); color: #fff; }
-  .ic.play svg { width: 24px; height: 24px; margin-left: 3px; }
-  .ic.logo { background: #fff; border: 1px solid var(--line); }
-  .ic.mail { background: var(--accent-soft); color: var(--accent-ink); }
-  .lk .t { flex: 1; min-width: 0; }
-  .lk b { display: block; font-size: 16px; font-weight: 700; }
-  .lk span.s { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
-  .go { flex: none; width: 18px; height: 18px; color: var(--muted); }
+  .ic.play { background: var(--accent); color: #fff; }
+  .ic.play svg { width: 20px; height: 20px; margin-left: 2px; }
+  .ic.mail { background: var(--accent); color: #fff; }
+  .cell .t { flex: 1; min-width: 0; }
+  .cell b { display: block; font-size: 17px; font-weight: 500; line-height: 1.3; }
+  .cell .s { display: block; font-size: 14px; color: var(--sub); line-height: 1.35; overflow-wrap: anywhere; }
+  .chev { flex: none; width: 9px; height: 15px; color: #c7c7cc; }
 
   /* references */
-  details.refs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-  details.refs summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
-                         padding: 14px 16px; font-weight: 600; font-size: 15px; }
-  details.refs summary::-webkit-details-marker { display: none; }
-  details.refs summary .go { transition: transform .2s; transform: rotate(90deg); }
-  details.refs[open] summary .go { transform: rotate(-90deg); }
-  details.refs ol { margin: 0; padding: 0 16px 16px 36px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
-  details.refs li { margin-bottom: 8px; }
-  details.refs li:last-child { margin-bottom: 0; }
-  details.refs i { color: var(--ink); }
-  details.refs a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
-  details.refs a:hover { text-decoration: underline; }
+  details { background: var(--tile); border-radius: 18px; }
+  summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+            padding: 16px 18px; font-size: 17px; font-weight: 500; }
+  summary::-webkit-details-marker { display: none; }
+  summary .chev { transition: transform .25s ease; transform: rotate(90deg); }
+  details[open] summary .chev { transform: rotate(-90deg); }
+  details ol { margin: 0; padding: 0 18px 18px 38px; font-size: 14px; line-height: 1.5; color: var(--sub); }
+  details li { margin-bottom: 8px; }
+  details li:last-child { margin-bottom: 0; }
+  details i { color: var(--ink); }
+  details a { color: var(--accent); font-weight: 600; }
+  details a:hover { text-decoration: underline; }
 
-  footer { margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
-  footer b { font-weight: 800; font-style: italic; color: var(--head); }
+  footer { margin-top: 44px; padding-top: 16px; border-top: .5px solid var(--hair); text-align: center;
+           font-size: 12px; color: var(--sub); }
 
-  @media (min-width: 600px) {
-    .top { padding: 28px 16px 18px; }
-    .hero { border-radius: 22px; margin: 0 16px; }
-    .agu { left: 22px; bottom: 20px; }
-  }
-  @media (prefers-reduced-motion: reduce) { .ev, .lk, details.refs summary .go { transition: none; } }
+  @media (min-width: 640px) { h1 { padding-top: 56px; } .ev { padding: 22px 24px 24px; } }
+  @media (prefers-reduced-motion: reduce) { .ev, .cell, summary .chev { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="top">
-    <div class="hashtag">#TWINFALL</div>
-    <h1>TWINFALL <span class="nw">at AGU 2026</span></h1>
-  </div>
+  <h1>TWINFALL <span class="nw">at AGU 2026</span></h1>
   <header class="hero">
-    <img src="hero.jpg" alt="Voxel model of the Rialba towers under a blue sky" width="1600" height="1000">
-    <a class="agu" href="https://fallmeeting.agu.org/"><img src="agu26_knockout.png" alt="AGU Annual Meeting, 7–11 December 2026, San Francisco, CA" width="640" height="192"></a>
+    <img src="hero.jpg?v=4" alt="Voxel model of the Rialba towers under a blue sky" width="1600" height="1000">
+    <a class="agu" href="https://fallmeeting.agu.org/"><img src="agu26_knockout.png?v=4" alt="AGU Annual Meeting, 7–11 December 2026, San Francisco, CA" width="640" height="192"></a>
   </header>
 
-  <main>
-    <section>
-      <h2>Programme</h2>
-      <p class="day"><b>Tuesday 8 December</b> · Landslides in Rock</p>
-      <ol class="tl">
-        <li>
-          <div class="time">08:30<small>to 12:00</small></div>
-          <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2075270">
-            <span class="kind">Poster</span><span class="num">NH21F-2772</span>
-            <span class="ttl">Seismic response of a rock slope with SPEED</span>
-            <span class="meta"><b>Yixin Guo</b> · Poster Hall, Moscone South ABC</span>
-          </a>
-        </li>
-        <li>
-          <div class="time">17:35<small>to 17:45</small></div>
-          <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2068507">
-            <span class="kind">Oral</span><span class="num">NH24B-08</span>
-            <span class="ttl">Environmental monitoring and ambient noise on an unstable rock slope</span>
-            <span class="meta"><b>Lorenzo Panzeri</b> · Room 304, Moscone South</span>
-          </a>
-        </li>
+  <section>
+    <h2>Programme</h2>
+    <p class="lede">Tuesday 8 December · Landslides in Rock</p>
+
+    <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2075270">
+      <span class="row"><span><span class="pill">Poster</span><span class="num">NH21F-2772</span></span><span class="time">08:30–12:00</span></span>
+      <span class="ttl">Seismic response of a rock slope with SPEED</span>
+      <span class="meta"><b>Yixin Guo</b> · Poster Hall, Moscone South ABC</span>
+      <span class="more">View abstract ›</span>
+    </a>
+
+    <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2068507">
+      <span class="row"><span><span class="pill">Oral</span><span class="num">NH24B-08</span></span><span class="time">17:35–17:45</span></span>
+      <span class="ttl">Environmental monitoring and ambient noise on an unstable rock slope</span>
+      <span class="meta"><b>Lorenzo Panzeri</b> · Room 304, Moscone South</span>
+      <span class="more">View abstract ›</span>
+    </a>
+  </section>
+
+  <section>
+    <h2>Explore</h2>
+    <p class="lede">The simulation, the code and the project.</p>
+    <div class="group">
+      <a class="cell" href="https://youtu.be/oGT88-8N7L4">
+        <span class="ic play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></span>
+        <span class="t"><b>Train simulation video</b><span class="s">Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
+      </a>
+      <a class="cell" href="https://speed.mox.polimi.it/">
+        <span class="ic"><img src="speed.gif?v=4" alt="SPEED logo" width="44" height="44"></span>
+        <span class="t"><b>SPEED</b><span class="s">Spectral-element code for seismic wave propagation</span></span>
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
+      </a>
+      <a class="cell" href="https://www.twinfall.polimi.it/">
+        <span class="ic"><img src="twinfall.png?v=4" alt="TWINFALL logo" width="44" height="44"></span>
+        <span class="t"><b>TWINFALL project</b><span class="s">Digital twins for rockfall and flow on alpine slopes</span></span>
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section id="references">
+    <h2>References</h2>
+    <p class="lede">Cited on the poster.</p>
+    <details>
+      <summary>7 references
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
+      </summary>
+      <ol>
+        <li>Arosio D. et al. (2019) Rialba lateral spreading. <i>Landslides</i> 16, 1257–1271. <a href="https://doi.org/10.1007/s10346-019-01176-w">doi</a></li>
+        <li>Cantero D. (2022) TTB-2D. <i>SoftwareX</i> 20, 101253. <a href="https://doi.org/10.1016/j.softx.2022.101253">doi</a> · <a href="https://github.com/DanielCanteroNTNU/TTB-2D">code</a></li>
+        <li>Foti S. et al. (2018) MASW guidelines. <i>Bull. Earthq. Eng.</i> 16, 2367–2420. <a href="https://doi.org/10.1007/s10518-017-0206-7">doi</a></li>
+        <li>Lai C.G. et al. (2005) Railway vibrations. <i>J. Vib. Acoust.</i> 127, 503–514. <a href="https://doi.org/10.1115/1.2013300">doi</a></li>
+        <li>Mazzieri I. et al. (2013) SPEED. <i>Int. J. Numer. Meth. Eng.</i> 95, 991–1010. <a href="https://doi.org/10.1002/nme.4532">doi</a></li>
+        <li>Park C.B. et al. (1999) MASW. <i>Geophysics</i> 64, 800–808. <a href="https://doi.org/10.1190/1.1444590">doi</a></li>
+        <li>Rücker C. et al. (2017) pyGIMLi. <i>Comput. Geosci.</i> 109, 106–123. <a href="https://doi.org/10.1016/j.cageo.2017.07.011">doi</a></li>
       </ol>
-    </section>
+    </details>
+  </section>
 
-    <section>
-      <h2>Explore</h2>
-      <div class="links">
-        <a class="lk" href="https://youtu.be/oGT88-8N7L4">
-          <span class="ic play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></span>
-          <span class="t"><b>Train simulation video</b><span class="s">Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </a>
-        <a class="lk" href="https://speed.mox.polimi.it/">
-          <span class="ic logo"><img src="speed.gif" alt="SPEED logo" width="52" height="52"></span>
-          <span class="t"><b>SPEED</b><span class="s">Spectral-element code for seismic wave propagation</span></span>
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </a>
-        <a class="lk" href="https://www.twinfall.polimi.it/">
-          <span class="ic logo"><img src="twinfall.png" alt="TWINFALL logo" width="52" height="52"></span>
-          <span class="t"><b>TWINFALL project</b><span class="s">Digital twins for rockfall and flow on alpine slopes</span></span>
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <section id="references">
-      <h2>References</h2>
-      <details class="refs">
-        <summary>7 references cited on the poster
-          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-        </summary>
-        <ol>
-          <li>Arosio D. et al. (2019) Rialba lateral spreading. <i>Landslides</i> 16, 1257–1271. <a href="https://doi.org/10.1007/s10346-019-01176-w">doi</a></li>
-          <li>Cantero D. (2022) TTB-2D. <i>SoftwareX</i> 20, 101253. <a href="https://doi.org/10.1016/j.softx.2022.101253">doi</a> · <a href="https://github.com/DanielCanteroNTNU/TTB-2D">code</a></li>
-          <li>Foti S. et al. (2018) MASW guidelines. <i>Bull. Earthq. Eng.</i> 16, 2367–2420. <a href="https://doi.org/10.1007/s10518-017-0206-7">doi</a></li>
-          <li>Lai C.G. et al. (2005) Railway vibrations. <i>J. Vib. Acoust.</i> 127, 503–514. <a href="https://doi.org/10.1115/1.2013300">doi</a></li>
-          <li>Mazzieri I. et al. (2013) SPEED. <i>Int. J. Numer. Meth. Eng.</i> 95, 991–1010. <a href="https://doi.org/10.1002/nme.4532">doi</a></li>
-          <li>Park C.B. et al. (1999) MASW. <i>Geophysics</i> 64, 800–808. <a href="https://doi.org/10.1190/1.1444590">doi</a></li>
-          <li>Rücker C. et al. (2017) pyGIMLi. <i>Comput. Geosci.</i> 109, 106–123. <a href="https://doi.org/10.1016/j.cageo.2017.07.011">doi</a></li>
-        </ol>
-      </details>
-    </section>
-
-    <section>
-      <h2>Contact</h2>
-      <a class="lk" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
-        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+  <section>
+    <h2>Contact</h2>
+    <p class="lede">Questions about the poster or the talk.</p>
+    <div class="group">
+      <a class="cell" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
+        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
         <span class="t"><b>Yixin Guo</b><span class="s">yixin.guo@unimore.it</span><span class="s">Università degli Studi di Modena e Reggio Emilia (UNIMORE)</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
       </a>
-      <a class="lk" href="mailto:lorenzo.panzeri@polimi.it?subject=AGU26%20talk%20NH24B-08">
-        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+      <a class="cell" href="mailto:lorenzo.panzeri@polimi.it?subject=AGU26%20talk%20NH24B-08">
+        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
         <span class="t"><b>Lorenzo Panzeri</b><span class="s">lorenzo.panzeri@polimi.it</span><span class="s">Politecnico di Milano</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        <svg class="chev" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7.5 7.5l-6 6"/></svg>
       </a>
-    </section>
+    </div>
+  </section>
 
-    <footer><b>#TWINFALL</b> · AGU26</footer>
-  </main>
+  <footer>TWINFALL · AGU26 · San Francisco</footer>
 </div>
 </body>
 </html>

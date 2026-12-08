@@ -51,6 +51,13 @@
   .icon.when { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px;
                line-height: 1.1; text-align: center; align-content: center; gap: 2px; }
   .icon.when small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  ol.refs { margin: 0; padding: 14px 16px 14px 34px; background: var(--card); border: 1px solid var(--line);
+            border-radius: 14px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+  ol.refs li { margin: 0 0 8px; }
+  ol.refs li:last-child { margin-bottom: 0; }
+  ol.refs i { color: var(--ink); font-style: italic; }
+  ol.refs a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  ol.refs a:hover { text-decoration: underline; }
   .txt em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 3px; }
   footer { margin-top: 28px; font-size: 13px; color: var(--muted); text-align: center; }
 </style>
@@ -70,7 +77,7 @@
 
   <a class="card" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2068507">
     <span class="icon when" aria-hidden="true"><small>Tue</small>17:35</span>
-    <span class="txt"><b>Talk NH24B-08</b><span>Environmental monitoring and ambient noise on an unstable rock slope · Lorenzo Panzeri</span><em>17:35–17:45 · Room 304, South</em></span>
+    <span class="txt"><b>Oral NH24B-08</b><span>Environmental monitoring and ambient noise on an unstable rock slope · Lorenzo Panzeri</span><em>17:35–17:45 · Room 304, South</em></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
 
@@ -93,6 +100,24 @@
     <span class="txt"><b>TWINFALL project</b><span>Digital twins for rockfall and flow on alpine slopes</span></span>
     <span class="go" aria-hidden="true">›</span>
   </a>
+
+  <h2>Contact</h2>
+  <a class="card" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
+    <span class="icon when" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+    <span class="txt"><b>Yixin Guo</b><span>yixin.guo@unimore.it</span><em>University of Modena and Reggio Emilia</em></span>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <h2 id="references">References</h2>
+  <ol class="refs">
+    <li>Arosio D. et al. (2019) Rialba lateral spreading. <i>Landslides</i> 16, 1257–1271. <a href="https://doi.org/10.1007/s10346-019-01176-w">doi</a></li>
+    <li>Cantero D. (2022) TTB-2D. <i>SoftwareX</i> 20, 101253. <a href="https://doi.org/10.1016/j.softx.2022.101253">doi</a> · <a href="https://github.com/DanielCanteroNTNU/TTB-2D">code</a></li>
+    <li>Foti S. et al. (2018) MASW guidelines. <i>Bull. Earthq. Eng.</i> 16, 2367–2420. <a href="https://doi.org/10.1007/s10518-017-0206-7">doi</a></li>
+    <li>Lai C.G. et al. (2005) Railway vibrations. <i>J. Vib. Acoust.</i> 127, 503–514. <a href="https://doi.org/10.1115/1.2013300">doi</a></li>
+    <li>Mazzieri I. et al. (2013) SPEED. <i>Int. J. Numer. Meth. Eng.</i> 95, 991–1010. <a href="https://doi.org/10.1002/nme.4532">doi</a></li>
+    <li>Park C.B. et al. (1999) MASW. <i>Geophysics</i> 64, 800–808. <a href="https://doi.org/10.1190/1.1444590">doi</a></li>
+    <li>Rücker C. et al. (2017) pyGIMLi. <i>Comput. Geosci.</i> 109, 106–123. <a href="https://doi.org/10.1016/j.cageo.2017.07.011">doi</a></li>
+  </ol>
 
   <footer>TWINFALL</footer>
 </main>

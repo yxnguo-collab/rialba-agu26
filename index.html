@@ -38,7 +38,7 @@
 
   /* hero */
   .hero { position: relative; aspect-ratio: 16 / 11; min-height: 300px; overflow: hidden; color: #fff; }
-  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
   .hero::after { content: ""; position: absolute; inset: 0;
                  background: linear-gradient(180deg, rgba(10,30,60,.0) 35%, rgba(10,25,20,.55) 78%, rgba(10,20,16,.78) 100%); }
   .hero .in { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 20px 22px; }
@@ -46,7 +46,9 @@
              text-shadow: 0 1px 3px rgba(0,0,0,.35); }
   h1 { margin: 2px 0 6px; font-size: clamp(30px, 8.5vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em;
        text-shadow: 0 2px 10px rgba(0,0,0,.35); }
-  .where { font-size: 14px; font-weight: 600; opacity: .95; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .agu { position: absolute; top: 14px; left: 14px; z-index: 1; display: block; padding: 8px 12px;
+         background: rgba(255,255,255,.94); border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  .agu img { display: block; width: clamp(150px, 42vw, 200px); height: auto; }
 
   main { padding: 0 16px 40px; }
   section { margin-top: 30px; }
@@ -78,6 +80,7 @@
 
   /* links */
   .links { display: grid; gap: 10px; }
+  section > .lk + .lk { margin-top: 10px; }
   .lk { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--card);
         border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow);
         transition: border-color .15s, transform .15s; }
@@ -122,10 +125,10 @@
 <div class="wrap">
   <header class="hero">
     <img src="hero.jpg" alt="Voxel model of the Rialba towers under a blue sky" width="1600" height="1000">
+    <a class="agu" href="https://fallmeeting.agu.org/"><img src="agu26.png" alt="AGU Annual Meeting, 7–11 December 2026, San Francisco, CA" width="640" height="192"></a>
     <div class="in">
       <div class="hashtag">#TWINFALL</div>
       <h1>TWINFALL<br>at AGU 2026</h1>
-      <div class="where">San Francisco · 7–11 December 2026</div>
     </div>
   </header>
 
@@ -197,6 +200,11 @@
       <a class="lk" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
         <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
         <span class="t"><b>Yixin Guo</b><span class="s">yixin.guo@unimore.it</span><span class="s">Università degli Studi di Modena e Reggio Emilia (UNIMORE)</span></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a class="lk" href="mailto:lorenzo.panzeri@polimi.it?subject=AGU26%20talk%20NH24B-08">
+        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="t"><b>Lorenzo Panzeri</b><span class="s">lorenzo.panzeri@polimi.it</span><span class="s">Politecnico di Milano</span></span>
         <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
       </a>
     </section>

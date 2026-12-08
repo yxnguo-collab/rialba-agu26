@@ -2,124 +2,207 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TWINFALL at AGU 2026</title>
-<meta name="description" content="TWINFALL at AGU 2026: poster NH21F-2772 and talk NH24B-08, with the train simulation video, SPEED and the TWINFALL project.">
+<meta name="description" content="TWINFALL at AGU 2026: poster NH21F-2772 and oral NH24B-08, with the train simulation video, SPEED and the TWINFALL project.">
+<meta name="theme-color" content="#3a8bd4">
+<meta property="og:title" content="TWINFALL at AGU 2026">
+<meta property="og:description" content="Poster NH21F-2772 and oral NH24B-08 · Landslides in Rock · Tuesday 8 December">
+<meta property="og:image" content="https://yxnguo-collab.github.io/rialba-agu26/hero.jpg">
+<link rel="icon" href="twinfall.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f5f6f5; --card: #ffffff; --ink: #1f2421; --muted: #5d6661; --line: #dfe3e0;
-    --accent: #00845f; --accent-soft: #e5f6f2;
+    --bg: #f3f5f4; --card: #ffffff; --ink: #1f2421; --head: #515151; --muted: #66706b; --line: #e1e6e3;
+    --accent: #00a383; --accent-ink: #007a62; --accent-soft: #e5f6f2; --sky: #3a8bd4;
+    --shadow: 0 1px 2px rgba(20, 40, 30, .05), 0 6px 20px rgba(20, 40, 30, .06);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #141816; --card: #1d2320; --ink: #eef2ef; --muted: #a3ada7; --line: #2e3632;
-      --accent: #3cc79d; --accent-soft: #1a3029;
+      --bg: #121614; --card: #1b201e; --ink: #eef2ef; --head: #c9cfcc; --muted: #a1aba6; --line: #2b3330;
+      --accent: #3cc79d; --accent-ink: #5fd8b1; --accent-soft: #17302a; --shadow: none;
     }
   }
   :root[data-theme="dark"] {
-    --bg: #141816; --card: #1d2320; --ink: #eef2ef; --muted: #a3ada7; --line: #2e3632;
-    --accent: #3cc79d; --accent-soft: #1a3029;
+    --bg: #121614; --card: #1b201e; --ink: #eef2ef; --head: #c9cfcc; --muted: #a1aba6; --line: #2b3330;
+    --accent: #3cc79d; --accent-ink: #5fd8b1; --accent-soft: #17302a; --shadow: none;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.5 "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+
+  /* hero */
+  .hero { position: relative; aspect-ratio: 16 / 11; min-height: 300px; overflow: hidden; color: #fff; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 60%; }
+  .hero::after { content: ""; position: absolute; inset: 0;
+                 background: linear-gradient(180deg, rgba(10,30,60,.0) 35%, rgba(10,25,20,.55) 78%, rgba(10,20,16,.78) 100%); }
+  .hero .in { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 0 20px 22px; }
+  .hashtag { font-weight: 800; font-style: italic; font-size: 15px; letter-spacing: .02em; opacity: .95;
+             text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  h1 { margin: 2px 0 6px; font-size: clamp(30px, 8.5vw, 40px); line-height: 1.05; font-weight: 800; letter-spacing: -.01em;
+       text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .where { font-size: 14px; font-weight: 600; opacity: .95; text-shadow: 0 1px 3px rgba(0,0,0,.4); }
+
+  main { padding: 0 16px 40px; }
+  section { margin-top: 30px; }
+  h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; color: var(--head);
+       font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); transform: translateY(-4px); }
+
+  /* programme: timeline */
+  .day { margin: -2px 0 14px; font-size: 15px; color: var(--muted); }
+  .day b { color: var(--ink); font-weight: 700; }
+  .tl { position: relative; margin: 0; padding: 0; list-style: none; }
+  .tl::before { content: ""; position: absolute; left: 64px; top: 10px; bottom: 10px; width: 2px; background: var(--line); }
+  .tl li { position: relative; display: grid; grid-template-columns: 52px 1fr; gap: 24px; margin-bottom: 14px; }
+  .tl li:last-child { margin-bottom: 0; }
+  .tl .time { padding-top: 16px; text-align: right; font-weight: 800; font-size: 17px; line-height: 1.1;
+              font-variant-numeric: tabular-nums; color: var(--accent-ink); }
+  .tl .time small { display: block; margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .tl li::before { content: ""; position: absolute; left: 59px; top: 19px; width: 8px; height: 8px; border-radius: 50%;
+                   background: var(--accent); box-shadow: 0 0 0 4px var(--bg); }
+  .ev { display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+        padding: 14px 16px 15px; box-shadow: var(--shadow); transition: border-color .15s, transform .15s; }
+  .ev:hover, .ev:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+  .kind { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+          letter-spacing: .08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent-ink); }
+  .ev .num { margin-left: 6px; font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .ev .ttl { display: block; margin: 8px 0 6px; font-weight: 700; font-size: 16px; line-height: 1.35; }
+  .ev .meta { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+  .ev .meta b { color: var(--ink); font-weight: 600; }
+
+  /* links */
+  .links { display: grid; gap: 10px; }
+  .lk { display: flex; align-items: center; gap: 14px; text-decoration: none; background: var(--card);
+        border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: var(--shadow);
+        transition: border-color .15s, transform .15s; }
+  .lk:hover, .lk:focus-visible { border-color: var(--accent); transform: translateY(-1px); outline: none; }
+  .ic { flex: none; width: 52px; height: 52px; border-radius: 14px; overflow: hidden; display: grid; place-items: center; }
+  .ic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ic.play { background: linear-gradient(135deg, #00b591, #00876b); color: #fff; }
+  .ic.play svg { width: 24px; height: 24px; margin-left: 3px; }
+  .ic.logo { background: #fff; border: 1px solid var(--line); }
+  .ic.mail { background: var(--accent-soft); color: var(--accent-ink); }
+  .lk .t { flex: 1; min-width: 0; }
+  .lk b { display: block; font-size: 16px; font-weight: 700; }
+  .lk span.s { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+  .go { flex: none; width: 18px; height: 18px; color: var(--muted); }
+
+  /* references */
+  details.refs { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+  details.refs summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+                         padding: 14px 16px; font-weight: 600; font-size: 15px; }
+  details.refs summary::-webkit-details-marker { display: none; }
+  details.refs summary .go { transition: transform .2s; transform: rotate(90deg); }
+  details.refs[open] summary .go { transform: rotate(-90deg); }
+  details.refs ol { margin: 0; padding: 0 16px 16px 36px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  details.refs li { margin-bottom: 8px; }
+  details.refs li:last-child { margin-bottom: 0; }
+  details.refs i { color: var(--ink); }
+  details.refs a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+  details.refs a:hover { text-decoration: underline; }
+
+  footer { margin-top: 36px; text-align: center; font-size: 12px; color: var(--muted); letter-spacing: .04em; }
+  footer b { font-weight: 800; font-style: italic; color: var(--head); }
+
+  @media (min-width: 600px) {
+    .wrap { padding-top: 24px; }
+    .hero { border-radius: 22px; margin: 0 16px; aspect-ratio: 16 / 9; }
+    .hero .in { padding: 0 26px 26px; }
   }
-  main { max-width: 480px; margin: 0 auto; padding: 32px 16px 40px; }
-  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em; color: var(--accent);
-         background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
-  h1 { font-size: 24px; line-height: 1.2; margin: 14px 0 6px; }
-  p.lead { margin: 0 0 24px; color: var(--muted); }
-  a.card {
-    display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit;
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 16px; margin-bottom: 12px; min-height: 76px;
-  }
-  a.card:hover, a.card:focus-visible { border-color: var(--accent); outline: none; }
-  .icon { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center;
-          overflow: hidden; }
-  .icon.play { background: var(--accent); color: #fff; }
-  .icon.play svg { width: 26px; height: 26px; margin-left: 3px; }
-  .icon.logo { background: #fff; border: 1px solid var(--line); }
-  .icon.logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .txt { flex: 1; min-width: 0; }
-  .txt b { display: block; font-size: 17px; }
-  .txt span { display: block; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
-  .go { flex: none; color: var(--muted); font-size: 20px; }
-  h2 { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
-       margin: 22px 0 10px; }
-  .icon.when { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 15px;
-               line-height: 1.1; text-align: center; align-content: center; gap: 2px; }
-  .icon.when small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
-  ol.refs { margin: 0; padding: 14px 16px 14px 34px; background: var(--card); border: 1px solid var(--line);
-            border-radius: 14px; font-size: 14px; line-height: 1.4; color: var(--muted); }
-  ol.refs li { margin: 0 0 8px; }
-  ol.refs li:last-child { margin-bottom: 0; }
-  ol.refs i { color: var(--ink); font-style: italic; }
-  ol.refs a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  ol.refs a:hover { text-decoration: underline; }
-  .txt em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--accent); margin-top: 3px; }
-  footer { margin-top: 28px; font-size: 13px; color: var(--muted); text-align: center; }
+  @media (prefers-reduced-motion: reduce) { .ev, .lk, details.refs summary .go { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <span class="tag">San Francisco · 7–11 December 2026</span>
-  <h1>TWINFALL at AGU 2026</h1>
-  <p class="lead">Two contributions in the session “Landslides in Rock”, Tuesday 8 December.</p>
+<div class="wrap">
+  <header class="hero">
+    <img src="hero.jpg" alt="Voxel model of the Rialba towers under a blue sky" width="1600" height="1000">
+    <div class="in">
+      <div class="hashtag">#TWINFALL</div>
+      <h1>TWINFALL<br>at AGU 2026</h1>
+      <div class="where">San Francisco · 7–11 December 2026</div>
+    </div>
+  </header>
 
-  <h2>At AGU26</h2>
-  <a class="card" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2075270">
-    <span class="icon when" aria-hidden="true"><small>Tue</small>8:30</span>
-    <span class="txt"><b>Poster NH21F-2772</b><span>Seismic response of a rock slope with SPEED · Yixin Guo</span><em>08:30–12:00 · Poster Hall, South ABC</em></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
+  <main>
+    <section>
+      <h2>Programme</h2>
+      <p class="day"><b>Tuesday 8 December</b> · Landslides in Rock</p>
+      <ol class="tl">
+        <li>
+          <div class="time">08:30<small>to 12:00</small></div>
+          <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2075270">
+            <span class="kind">Poster</span><span class="num">NH21F-2772</span>
+            <span class="ttl">Seismic response of a rock slope with SPEED</span>
+            <span class="meta"><b>Yixin Guo</b> · Poster Hall, Moscone South ABC</span>
+          </a>
+        </li>
+        <li>
+          <div class="time">17:35<small>to 17:45</small></div>
+          <a class="ev" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2068507">
+            <span class="kind">Oral</span><span class="num">NH24B-08</span>
+            <span class="ttl">Environmental monitoring and ambient noise on an unstable rock slope</span>
+            <span class="meta"><b>Lorenzo Panzeri</b> · Room 304, Moscone South</span>
+          </a>
+        </li>
+      </ol>
+    </section>
 
-  <a class="card" href="https://agu.confex.com/agu/agu26/meetingapp.cgi/Paper/2068507">
-    <span class="icon when" aria-hidden="true"><small>Tue</small>17:35</span>
-    <span class="txt"><b>Oral NH24B-08</b><span>Environmental monitoring and ambient noise on an unstable rock slope · Lorenzo Panzeri</span><em>17:35–17:45 · Room 304, South</em></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
+    <section>
+      <h2>Explore</h2>
+      <div class="links">
+        <a class="lk" href="https://youtu.be/oGT88-8N7L4">
+          <span class="ic play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></span>
+          <span class="t"><b>Train simulation video</b><span class="s">Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="lk" href="https://speed.mox.polimi.it/">
+          <span class="ic logo"><img src="speed.gif" alt="SPEED logo" width="52" height="52"></span>
+          <span class="t"><b>SPEED</b><span class="s">Spectral-element code for seismic wave propagation</span></span>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+        <a class="lk" href="https://www.twinfall.polimi.it/">
+          <span class="ic logo"><img src="twinfall.png" alt="TWINFALL logo" width="52" height="52"></span>
+          <span class="t"><b>TWINFALL project</b><span class="s">Digital twins for rockfall and flow on alpine slopes</span></span>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+    </section>
 
-  <h2>Links</h2>
+    <section id="references">
+      <h2>References</h2>
+      <details class="refs">
+        <summary>7 references cited on the poster
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </summary>
+        <ol>
+          <li>Arosio D. et al. (2019) Rialba lateral spreading. <i>Landslides</i> 16, 1257–1271. <a href="https://doi.org/10.1007/s10346-019-01176-w">doi</a></li>
+          <li>Cantero D. (2022) TTB-2D. <i>SoftwareX</i> 20, 101253. <a href="https://doi.org/10.1016/j.softx.2022.101253">doi</a> · <a href="https://github.com/DanielCanteroNTNU/TTB-2D">code</a></li>
+          <li>Foti S. et al. (2018) MASW guidelines. <i>Bull. Earthq. Eng.</i> 16, 2367–2420. <a href="https://doi.org/10.1007/s10518-017-0206-7">doi</a></li>
+          <li>Lai C.G. et al. (2005) Railway vibrations. <i>J. Vib. Acoust.</i> 127, 503–514. <a href="https://doi.org/10.1115/1.2013300">doi</a></li>
+          <li>Mazzieri I. et al. (2013) SPEED. <i>Int. J. Numer. Meth. Eng.</i> 95, 991–1010. <a href="https://doi.org/10.1002/nme.4532">doi</a></li>
+          <li>Park C.B. et al. (1999) MASW. <i>Geophysics</i> 64, 800–808. <a href="https://doi.org/10.1190/1.1444590">doi</a></li>
+          <li>Rücker C. et al. (2017) pyGIMLi. <i>Comput. Geosci.</i> 109, 106–123. <a href="https://doi.org/10.1016/j.cageo.2017.07.011">doi</a></li>
+        </ol>
+      </details>
+    </section>
 
-  <a class="card" href="https://youtu.be/oGT88-8N7L4">
-    <span class="icon play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.8v14.4c0 .8.9 1.3 1.6.9l11.3-7.2c.6-.4.6-1.4 0-1.8L8.6 3.9C7.9 3.5 7 4 7 4.8z"/></svg></span>
-    <span class="txt"><b>Train simulation video</b><span>Wavefield of a train at 80 km/h, simulated with SPEED</span></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
+    <section>
+      <h2>Contact</h2>
+      <a class="lk" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
+        <span class="ic mail" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
+        <span class="t"><b>Yixin Guo</b><span class="s">yixin.guo@unimore.it</span><span class="s">Università degli Studi di Modena e Reggio Emilia (UNIMORE)</span></span>
+        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </section>
 
-  <a class="card" href="https://speed.mox.polimi.it/">
-    <span class="icon logo"><img src="speed.gif" alt="SPEED logo" width="56" height="56"></span>
-    <span class="txt"><b>SPEED</b><span>Spectral-element code for seismic wave propagation</span></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-
-  <a class="card" href="https://www.twinfall.polimi.it/">
-    <span class="icon logo"><img src="twinfall.png" alt="TWINFALL logo" width="56" height="56"></span>
-    <span class="txt"><b>TWINFALL project</b><span>Digital twins for rockfall and flow on alpine slopes</span></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-
-  <h2 id="references">References</h2>
-  <ol class="refs">
-    <li>Arosio D. et al. (2019) Rialba lateral spreading. <i>Landslides</i> 16, 1257–1271. <a href="https://doi.org/10.1007/s10346-019-01176-w">doi</a></li>
-    <li>Cantero D. (2022) TTB-2D. <i>SoftwareX</i> 20, 101253. <a href="https://doi.org/10.1016/j.softx.2022.101253">doi</a> · <a href="https://github.com/DanielCanteroNTNU/TTB-2D">code</a></li>
-    <li>Foti S. et al. (2018) MASW guidelines. <i>Bull. Earthq. Eng.</i> 16, 2367–2420. <a href="https://doi.org/10.1007/s10518-017-0206-7">doi</a></li>
-    <li>Lai C.G. et al. (2005) Railway vibrations. <i>J. Vib. Acoust.</i> 127, 503–514. <a href="https://doi.org/10.1115/1.2013300">doi</a></li>
-    <li>Mazzieri I. et al. (2013) SPEED. <i>Int. J. Numer. Meth. Eng.</i> 95, 991–1010. <a href="https://doi.org/10.1002/nme.4532">doi</a></li>
-    <li>Park C.B. et al. (1999) MASW. <i>Geophysics</i> 64, 800–808. <a href="https://doi.org/10.1190/1.1444590">doi</a></li>
-    <li>Rücker C. et al. (2017) pyGIMLi. <i>Comput. Geosci.</i> 109, 106–123. <a href="https://doi.org/10.1016/j.cageo.2017.07.011">doi</a></li>
-  </ol>
-
-  <h2>Contact</h2>
-  <a class="card" href="mailto:yixin.guo@unimore.it?subject=AGU26%20poster%20NH21F-2772">
-    <span class="icon when" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span>
-    <span class="txt"><b>Yixin Guo</b><span>yixin.guo@unimore.it</span><em>Università degli Studi di Modena e Reggio Emilia (UNIMORE)</em></span>
-    <span class="go" aria-hidden="true">›</span>
-  </a>
-
-  <footer>TWINFALL</footer>
-</main>
+    <footer><b>#TWINFALL</b> · AGU26</footer>
+  </main>
+</div>
 </body>
 </html>

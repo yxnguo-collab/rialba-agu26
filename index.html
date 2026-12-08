@@ -18,12 +18,16 @@
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; color: var(--ink);
-         background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140'%3E%3Cg fill='%231d1d1f' fill-opacity='.05' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='17' font-weight='800' font-style='italic'%3E%3Ctext x='12' y='44' transform='rotate%28-18 12 44%29'%3E%23TWINFALL%3C/text%3E%3Ctext x='132' y='114' transform='rotate%28-18 132 114%29'%3E%23TWINFALL%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 140px repeat;
+  html { background: var(--bg); }
+  body { margin: 0; color: var(--ink); background: transparent;
          font: 17px/1.47 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
          -webkit-font-smoothing: antialiased; letter-spacing: -.012em; }
   a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
   .wrap { max-width: 600px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* watermark: fixed layer, drifts slower than the page (parallax) */
+  .wm { position: fixed; top: -140px; left: -240px; right: -240px; bottom: -140px; z-index: -1; pointer-events: none;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140'%3E%3Cg fill='%231d1d1f' fill-opacity='.05' font-family='-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif' font-size='17' font-weight='800' font-style='italic'%3E%3Ctext x='12' y='44' transform='rotate%28-18 12 44%29'%3E%23TWINFALL%3C/text%3E%3Ctext x='132' y='114' transform='rotate%28-18 132 114%29'%3E%23TWINFALL%3C/text%3E%3C/g%3E%3C/svg%3E") 0 0 / 240px 140px repeat; will-change: transform; transform: translate3d(0,0,0); }
 
   /* title + hero */
   h1 { margin: 0; padding: 36px 4px 18px; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
@@ -95,6 +99,7 @@
 </style>
 </head>
 <body>
+<div class="wm" aria-hidden="true"></div>
 <div class="wrap">
   <h1>TWINFALL <span class="nw">at AGU 2026</span></h1>
   <header class="hero">
@@ -181,5 +186,21 @@
 
   <footer>TWINFALL · AGU26 · San Francisco</footer>
 </div>
+<script>
+  // Parallax watermark: the layer is fixed and moves at a fraction of the scroll, wrapped to one tile so it never runs out.
+  (function () {
+    var wm = document.querySelector('.wm');
+    if (!wm || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var ticking = false;
+    function draw() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      var ty = -((y * 0.35) % 140), tx = (y * 0.12) % 240;
+      wm.style.transform = 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+    draw();
+  })();
+</script>
 </body>
 </html>
